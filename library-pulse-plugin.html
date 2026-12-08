@@ -199,12 +199,12 @@
 
       <section id="privacy-policy">
         <h2>Privacy policy</h2>
-        <p class="quiet">Last updated 8 October 2026 · <a href="library-pulse-privacy-policy">Also on its own page</a></p>
+        <p class="quiet">Last updated 9 December 2026 · <a href="library-pulse-privacy-policy">Also on its own page</a></p>
         <p>This policy covers Library Pulse: the Figma plugin and the service behind it, which connects to Figma and to Slack, email or Google Chat for you. Library Pulse is made and maintained by Rajat Garg.</p>
 
         <h3 class="minor">What it can access</h3>
         <ul>
-          <li><strong>In Figma,</strong> it asks only for permission to manage webhooks on your file, to check that you can access the file, and to read published component and style metadata, which is how it identifies the file. It never reads your designs or file contents. Inside the plugin it also reads your Figma user ID, to connect your account, and your name, which it only shows back to you in the plugin.</li>
+          <li><strong>In Figma,</strong> it asks only for permission to manage webhooks on your file, to check that you can access the file, and to read published component and style metadata, which is how it identifies the file. For up to ten added or modified components and styles in each update, it also uses that metadata to show Figma's thumbnail of each in Slack and Google Chat and, for a component, a link to it in the file. It never reads your designs or file contents: the thumbnails are images Figma makes of published components and styles, and Slack or Google Chat loads them from Figma. Inside the plugin it also reads your Figma user ID, to connect your account, and your name, which it only shows back to you in the plugin.</li>
           <li><strong>In Slack,</strong> it can post messages and list the names of channels, members and user groups for its pickers. It never reads your messages.</li>
           <li><strong>By email,</strong> it sends to the addresses an editor of the file enters, and only after each address has confirmed. It never reads anyone's mailbox.</li>
           <li><strong>In Google Chat,</strong> once you sign in with Google, it can see which Google Chat spaces you belong to, to list them for you, and add the Library Pulse app to the spaces you choose. It also receives your Google account's email address and account ID and, for a Google Workspace account, your organisation's domain. It posts updates as the Library Pulse app, never as you. It can't read the rest of a space's conversation: Google Chat gives it only the messages that mention it or are sent to it directly, which it reads to answer help, stop and start, and doesn't store.</li>
@@ -212,18 +212,19 @@
 
         <h3 class="minor">What it stores</h3>
         <ul>
-          <li>Your Figma user ID, and the access tokens Figma issues to Library Pulse</li>
+          <li>Your Figma user ID, and the access and refresh tokens Figma issues to Library Pulse. When an update needs an access token that has expired or is about to, Library Pulse uses the refresh token to renew it.</li>
           <li>For each connected Slack workspace: its ID and name, the Slack user ID of the person who connected it, and the token Slack issues to Library Pulse</li>
           <li>For each Google account that connects Google Chat: its account ID, email address and organisation domain, the Figma user ID of the person who connected it, the permissions they granted, the token Google issues to Library Pulse, and whether Google has since revoked it</li>
           <li>For each file that is set up: its key and name, whether it sends to Slack, email or Google Chat, the chosen channels, email addresses or Google Chat spaces (their IDs and names), the optional team message and its mentions, the Figma user ID of the person who set it up, whether its updates are on and, for email and Google Chat, the time zone of the editor who saved the setup, which the updates use to show the publish time</li>
           <li>For each email address: whether it is awaiting confirmation, confirmed or unsubscribed, when it was added and when it confirmed</li>
           <li>For each Google Chat space Library Pulse joins: its ID, name and type, the Google Chat user ID of whoever last added or removed the app, when that happened, whether the app is still a member, and whether updates there are paused</li>
           <li>A record of each publish received and each update sent: the file, the Slack channel, email address or Google Chat space, the time, and whether it was delivered. Confirmation emails are recorded the same way.</li>
+          <li>While a publish's update is being prepared: the parts Figma sends for it (the file's key and name, the publish time, the publisher's Figma user ID and name, the description, and the IDs and names of the changed items), so that a publish Figma delivers in several parts goes out as one update. These details are erased as soon as the update is sent, or by a clean-up if sending is cut short. Kept after that, to recognise a repeated delivery: a one-way fingerprint of each part, the file's key, the webhook's ID, the publisher's Figma user ID, and when the part arrived and when its update was prepared. The same clean-up, which runs as updates are sent, removes these once they are a day old.</li>
           <li>For the pickers, a copy of your workspace's channel, member and user-group names, fetched from Slack again once it is more than ten minutes old</li>
           <li>While you connect Figma, Slack or Google, a sign-in record that hands your session to the plugin, valid for ten minutes</li>
           <li>On your computer, in Figma's storage for the plugin: a session token and your connection details</li>
         </ul>
-        <p>The Figma, Slack and Google tokens are encrypted at rest (AES-256-GCM). Your file contents are never stored, and the details of each publish are passed on to Slack or Google Chat or into the email, not kept.</p>
+        <p>The Figma, Slack and Google tokens are encrypted at rest (AES-256-GCM). Your file contents are never stored. The details of each publish are passed on to Slack or Google Chat or into the email, and kept only while its update is being prepared, as described above; the thumbnails and links aren't saved in its database.</p>
 
         <h3 class="minor">How email is delivered</h3>
         <p>Emails are sent through Amazon Simple Email Service, part of Amazon Web Services, from its Sydney region. Amazon handles the recipient addresses and the message in order to deliver it. If a message bounces or is reported as spam, Amazon forwards the notice to the mailbox <a href="mailto:library.pulse@rajatg.in">library.pulse@rajatg.in</a>; replies to an update go there too. The confirm and unsubscribe links in every email name one file setup and one address and are signed, so they cannot be altered to act on another; confirmation links expire after seven days. To limit misuse, an address receives at most three confirmation emails a day and a file sends at most 150 update emails a day.</p>
