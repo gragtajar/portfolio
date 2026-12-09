@@ -75,7 +75,7 @@
     <header class="cs-head">
       <h1>Library Pulse privacy policy</h1>
       <p class="lede">This policy covers Library Pulse: the Figma plugin and the service behind it, which connects to Figma and to Slack, email or Google Chat for you. Library Pulse is made and maintained by Rajat Garg.</p>
-      <p class="cs-read-time">Last updated 9 December 2026 · <a href="library-pulse-plugin">About Library Pulse</a></p>
+      <p class="cs-read-time">Last updated 10 December 2026 · <a href="library-pulse-plugin">About Library Pulse</a></p>
     </header>
 
     <div class="cs-body">
@@ -88,7 +88,7 @@
           <li><strong>In Figma,</strong> it asks only for permission to manage webhooks on your file, to check that you can access the file, and to read published component and style metadata, which is how it identifies the file. For up to ten added or modified components and styles in each update, it also uses that metadata to show Figma's thumbnail of each in Slack and Google Chat and, for a component, a link to it in the file. It never reads your designs or file contents: the thumbnails are images Figma makes of published components and styles, and Slack or Google Chat loads them from Figma. Inside the plugin it also reads your Figma user ID, to connect your account, and your name, which it only shows back to you in the plugin.</li>
           <li><strong>In Slack,</strong> it can post messages and list the names of channels, members and user groups for its pickers. It never reads your messages.</li>
           <li><strong>By email,</strong> it sends to the addresses an editor of the file enters, and only after each address has confirmed. It never reads anyone's mailbox.</li>
-          <li><strong>In Google Chat,</strong> once you sign in with Google, it can see which Google Chat spaces you belong to, to list them for you, and add the Library Pulse app to the spaces you choose. It also receives your Google account's email address and account ID and, for a Google Workspace account, your organisation's domain. It posts updates as the Library Pulse app, never as you. It can't read the rest of a space's conversation: Google Chat gives it only the messages that mention it or are sent to it directly, which it reads to answer help, stop and start, and doesn't store.</li>
+          <li><strong>In Google Chat,</strong> once you sign in with Google, it can see which Google Chat spaces you belong to, to list them for you, and add the Library Pulse app to the spaces you choose. It also receives your Google account's email address and account ID and, for a Google Workspace account, your organisation's domain. It posts updates as the Library Pulse app, never as you. In the spaces it has joined, it can see the names of the people there: it lists them for the custom message's @ list and, before an update that mentions someone, checks who is in each space, so a person is mentioned only where they are. It doesn't store that list. It can't read the rest of a space's conversation: Google Chat gives it only the messages that mention it or are sent to it directly, which it reads to answer help, stop and start, and doesn't store.</li>
         </ul>
 
         <h2 class="minor" id="stores">What it stores</h2>
