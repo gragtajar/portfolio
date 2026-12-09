@@ -128,7 +128,7 @@
     <header class="cs-head">
       <h1>Library Pulse</h1>
       <p class="lede">A Slack message, an email or a Google Chat post shortly after your Figma library is published, with exactly what changed.</p>
-      <p class="cs-read-time">A free Figma plugin by Rajat Garg · <span class="keep">Version 7, October 2026</span></p>
+      <p class="cs-read-time">A free Figma plugin by Rajat Garg · <span class="keep">Version 9, December 2026</span></p>
     </header>
 
     <nav class="cs-index" aria-label="Sections">
@@ -153,9 +153,9 @@
         <h3 class="minor">What the update includes</h3>
         <ul>
           <li>The library's name and who published it</li>
-          <li>The publisher's description, the note they typed when publishing</li>
+          <li>The publisher's description, the note they typed when publishing. Links in it that start with https:// are clickable.</li>
           <li>Components, styles and variables that were added, modified or removed</li>
-          <li>Your team's own message. In Slack it carries real @mentions that ping people or user groups.</li>
+          <li>Your team's own message. In Slack, its @mentions ping people, user groups, @here or @channel, and its #channels link to channels; in Google Chat, its @mentions ping people or @all. Links in it that start with https:// are clickable.</li>
           <li>The publish time: in Slack, in each reader's own time zone; in email, in each recipient's own time zone once they confirm their address (until then, the time zone of the editor who saved the setup); in Google Chat, in the time zone of the editor who saved the setup, followed by UTC</li>
           <li>A link back to the file</li>
         </ul>
@@ -191,8 +191,9 @@
           <li>Open the plugin in your Figma library file. It connects your Figma account (one quick browser confirmation the first time) and identifies the file on its own.</li>
           <li>Choose Slack, Email or Google Chat.</li>
           <li>For Slack, connect your workspace (your Slack admin may need to approve the app), then pick one to three channels. For email, enter up to five addresses; each one receives a confirmation email. For Google Chat, sign in with Google, then pick up to three spaces you belong to; Library Pulse adds itself to them when you save.</li>
-          <li>If you like, write a message to go with every update. In Slack, type @ to mention people or user groups.</li>
+          <li>If you like, write a message to go with every update. In Slack, type @ to mention people, user groups, @here or @channel, and # to link a channel; in Google Chat, type @ to mention people in your spaces or @all.</li>
           <li>Choose Save &amp; Activate.</li>
+          <li>On the dashboard, choose Send test update to check that it works: a short test message goes to your channels or spaces, or to the email addresses that have confirmed.</li>
         </ol>
         <p>From then on, every publish of that file sends an update. To stop them, open the plugin in the file and choose Disable. If Slack, Figma or Google access is ever revoked, or an address hasn't confirmed yet, the plugin says exactly what needs attention.</p>
       </section>
