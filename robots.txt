@@ -43,3 +43,4 @@ Disallow: /*testmu
 Allow: /
 
 Sitemap: https://rajatg.in/sitemap.xml
+Sitemap: https://rajatg.in/sitemap-images.xml
