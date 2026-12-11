@@ -68,7 +68,7 @@ jobs:
           **/.git*/**
           **/.github/**
           **/node_modules/**
-          **/*.md
+          **/README.md
           **/data/movies_part*.json
           **/.DS_Store
           cua/
