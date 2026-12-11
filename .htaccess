@@ -92,6 +92,9 @@
   <Files "library-pulse-terms-of-service.md">
     Header set Link "<https://rajatg.in/library-pulse-terms-of-service>; rel=\"canonical\""
   </Files>
+  <Files "lenskart-eye-test.md">
+    Header set Link "<https://rajatg.in/lenskart-eye-test.html>; rel=\"canonical\""
+  </Files>
 </IfModule>
 
 # ----------------------------------------------------------------------------
@@ -188,7 +191,7 @@ Options -Indexes
 <FilesMatch "\.(md|spec|env|log|sql|bak|swp|orig)$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(beer|library-pulse-plugin|library-pulse-privacy-policy|library-pulse-terms-of-service)\.md$">
+<FilesMatch "^(beer|library-pulse-plugin|library-pulse-privacy-policy|library-pulse-terms-of-service|lenskart-eye-test)\.md$">
   Require all granted
 </FilesMatch>
 
