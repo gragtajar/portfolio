@@ -31,6 +31,7 @@ PAGES = [
     ('library-pulse-plugin.html', 'library-pulse-plugin.md'),
     ('library-pulse-privacy-policy.html', 'library-pulse-privacy-policy.md'),
     ('library-pulse-terms-of-service.html', 'library-pulse-terms-of-service.md'),
+    ('lenskart-eye-test.html', 'lenskart-eye-test.md'),
 ]
 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
@@ -302,16 +303,21 @@ class Renderer:
                 else:
                     head.children.append(c)
             first = self.text(head)
-            body = []
+            body = []   # (is it a nested list, its Markdown)
             for kind, c in rest:
                 if kind == 'list':
-                    body.append(self.listing(c, depth + 1))
+                    body.append((True, self.listing(c, depth + 1)))
+                elif c.tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+                    # a card's title (a finding, a pain point): a bold line, not a heading inside a list
+                    body.append((False, f'**{self.text(c)}**'))
                 else:
-                    body.extend(self.block(c))
+                    body.extend((False, b) for b in self.block(c))
             if not first and body:
-                first, body = body[0], body[1:]
+                first, body = body[0][1], body[1:]
             lines.append(marker + ' ' + first.replace('\n', '\n' + pad))
-            for b in body:
+            for nested, b in body:
+                if not nested:
+                    lines.append('')   # a paragraph or a picture inside the item stands apart from the line above
                 lines.append('\n'.join(pad + line if line else '' for line in b.split('\n')))
         return '\n'.join(lines)
 
