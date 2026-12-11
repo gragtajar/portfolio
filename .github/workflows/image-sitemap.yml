@@ -1,0 +1,13 @@
+name: Image sitemap
+on:
+  pull_request:
+    paths: ['*.html', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', 'assets/**', '.github/scripts/image_sitemap.py', '.github/workflows/image-sitemap.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: sitemap-images.xml matches the pages
+        run: python3 .github/scripts/image_sitemap.py --check
