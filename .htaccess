@@ -74,6 +74,27 @@
 </IfModule>
 
 # ----------------------------------------------------------------------------
+# Markdown copies of pages, for AI agents and other text readers: each page
+# links its copy (<link rel="alternate" type="text/markdown">). A copy names its
+# page as canonical, so search engines index the page, never the copy. The
+# copies are generated from the pages: .github/scripts/markdown_copies.py.
+# ----------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  <Files "beer.md">
+    Header set Link "<https://rajatg.in/beer>; rel=\"canonical\""
+  </Files>
+  <Files "library-pulse-plugin.md">
+    Header set Link "<https://rajatg.in/library-pulse-plugin>; rel=\"canonical\""
+  </Files>
+  <Files "library-pulse-privacy-policy.md">
+    Header set Link "<https://rajatg.in/library-pulse-privacy-policy>; rel=\"canonical\""
+  </Files>
+  <Files "library-pulse-terms-of-service.md">
+    Header set Link "<https://rajatg.in/library-pulse-terms-of-service>; rel=\"canonical\""
+  </Files>
+</IfModule>
+
+# ----------------------------------------------------------------------------
 # Cache headers per file type
 # ----------------------------------------------------------------------------
 <IfModule mod_expires.c>
@@ -81,6 +102,9 @@
 
   # HTML — short cache so updates propagate quickly
   ExpiresByType text/html "access plus 5 minutes"
+
+  # Markdown copies of pages — as short as the pages they copy
+  ExpiresByType text/markdown "access plus 5 minutes"
 
   # CSS / JS — 30 days (change filenames when bumping)
   ExpiresByType text/css "access plus 30 days"
@@ -121,7 +145,7 @@
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|md)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(json)$">
@@ -133,7 +157,7 @@
 # Compression
 # ----------------------------------------------------------------------------
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml application/manifest+json text/plain
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml application/manifest+json text/plain text/markdown
 </IfModule>
 
 # ----------------------------------------------------------------------------
@@ -145,6 +169,8 @@
   AddType image/avif .avif
   AddType application/manifest+json .webmanifest
   AddType font/woff2 .woff2
+  AddType text/markdown .md
+  AddCharset UTF-8 .md
 </IfModule>
 
 # ----------------------------------------------------------------------------
@@ -157,9 +183,13 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-# Block sensitive files
+# Block sensitive files. Markdown is blocked too (a README stays private),
+# except the pages' copies for agents, allowed by name just below.
 <FilesMatch "\.(md|spec|env|log|sql|bak|swp|orig)$">
   Require all denied
+</FilesMatch>
+<FilesMatch "^(beer|library-pulse-plugin|library-pulse-privacy-policy|library-pulse-terms-of-service)\.md$">
+  Require all granted
 </FilesMatch>
 
 # ----------------------------------------------------------------------------

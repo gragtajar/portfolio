@@ -1,0 +1,22 @@
+name: Markdown copies
+
+# Pages with a Markdown copy for AI agents (listed in .github/scripts/markdown_copies.py)
+# must not drift from their copies: this fails a pull request whose copies are stale.
+on:
+  pull_request:
+    paths:
+      - '*.html'
+      - '*.md'
+      - '.github/scripts/markdown_copies.py'
+      - '.github/workflows/markdown-copies.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Copies match their pages
+        run: python3 .github/scripts/markdown_copies.py --check
