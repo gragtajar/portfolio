@@ -1,11 +1,45 @@
+# robots.txt for rajatg.in, the portfolio of Rajat Garg
+#
+# AI agents, AI assistants, AI bots and AI crawlers are all welcome here, and
+# so are search engines and every other crawler: to index the site, to answer
+# questions with it, and to train on it. The AI crawlers below are named only
+# to say so plainly; every crawler gets the same rules.
+#
+# A guide to the site for AI agents: https://rajatg.in/llms.txt
+# Pages that have a Markdown copy link to it from their <head>.
+#
+# Off limits to every crawler, for every use: anything to do with LambdaTest
+# or TestMu AI, Rajat's employer. That is the LambdaTest case studies, their
+# pictures and stylesheet, and the LambdaTest and TestMu logo files.
+#
+# Content-Signal (Cloudflare's Content Signals Policy) and the
+# __usage_ai-training line (IETF draft-kelley-aipref-training-preference-signal)
+# state the same preference: yes to search, AI answers and AI training, for
+# everything not disallowed below.
+
 User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: __usage_ai-training
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /cua/
-# The LambdaTest case studies and their pictures are not to be crawled
-Disallow: /lambdatest-test-case-generator
-Disallow: /lambdatest-design-to-production
+Disallow: /lambdatest-
 Disallow: /assets/lambdatest/
-Disallow: /assets/home/lambdatest-ai-test-cases.png
-Disallow: /assets/home/lambdatest-design-to-production.png
+Disallow: /assets/home/lambdatest-
+Disallow: /css/lambdatest
+Disallow: /images/logos/lambdatest
+Disallow: /images/logos/testmu
+Disallow: /*lambdatest
+Disallow: /*testmu
 Allow: /
 
 Sitemap: https://rajatg.in/sitemap.xml
