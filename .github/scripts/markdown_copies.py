@@ -40,7 +40,8 @@ SKIP_TAGS = {'script', 'style', 'template', 'noscript', 'svg', 'nav', 'button', 
              'textarea', 'canvas', 'iframe', 'dotlottie-player'}
 # UI on particular pages: a style table's live count, a calculator's live answers,
 # its input fields and the explorer's filter controls (their data is in the tables)
-SKIP_CLASSES = {'count', 'calc-out', 'explorer-tools', 'skip-link', 'cs-index'}
+# md-copy: the page's own link to its Markdown copy, which the copy doesn't need
+SKIP_CLASSES = {'count', 'calc-out', 'explorer-tools', 'skip-link', 'cs-index', 'md-copy'}
 BLOCK = {'p', 'div', 'section', 'article', 'header', 'footer', 'aside', 'figure', 'figcaption', 'blockquote', 'ul', 'ol',
          'li', 'dl', 'dt', 'dd', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
          'pre', 'hr', 'form', 'main', 'video', 'picture', 'label'}
