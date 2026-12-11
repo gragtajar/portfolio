@@ -1,0 +1,33 @@
+# Rajat Garg
+
+> Human designer, powered with AI. Seven years of designing the software people run their workday on. Right now that means teaching AI to behave for QA teams at TestMu AI.
+
+rajatg.in is Rajat Garg's portfolio of selected work. Where a page has a Markdown copy (the page's address with .md), the link below goes to the copy; each copy names its page, and the page is the reference.
+
+Where he has worked, latest first: TestMu AI, Lenskart, dox2U, Apporio.
+
+## Case study
+
+- [From 34 Minutes to 8: Redesigning Lenskart's In-Store Eye Test Experience](https://rajatg.in/lenskart-eye-test.md): Led designs of iPad, mobile & TV apps for customers & staff that reduced eye test wait time by 38% in 1600+ Lenskart stores. Page: https://rajatg.in/lenskart-eye-test.html
+
+## Products and projects
+
+- [Library Pulse](https://rajatg.in/library-pulse-plugin.md): A free Figma plugin by Rajat Garg. It posts to Slack or Google Chat, or sends an email, shortly after your Figma library is published, listing exactly what changed. On Figma Community: https://www.figma.com/community/plugin/1653647181051443124/library-pulse
+- [Library Pulse privacy policy](https://rajatg.in/library-pulse-privacy-policy.md): What it can access in Figma, Slack, email and Google Chat, what it stores, how it is used, and how to delete it.
+- [Library Pulse terms of service](https://rajatg.in/library-pulse-terms-of-service.md)
+- [Screening Room](https://rajatg.in/screening-room.html): A movie bracket game that reveals Rajat's taste in cinema. Pick your favorite, round by round.
+- [Learn Civic Sense](https://learncivicsense.in/): Short, practical lessons on civic sense in India, drawn from real situations. Free, no login, no lectures.
+- [Flags Library (SVG)](https://www.figma.com/community/file/1516171459035590514/flags-library-svg): 253 country flags in rectangular SVG format, sorted by continent. Free to use under CC BY 4.0.
+- [GeM Bid Manager privacy policy](https://rajatg.in/gem-bid-manager-privacy-policy): GeM Bid Manager, run by Rajat Garg, is a WhatsApp service that finds Government e Marketplace (GeM) bids for MSMEs in Delhi NCR. The policy covers how it collects, uses, shares and deletes data.
+
+## Contact
+
+- [Homepage](https://rajatg.in/): The bio, selected work and contact links.
+- [Resume (PDF)](https://rajatg.in/resume.pdf): Rajat Garg, Senior Product Designer. One page.
+- [LinkedIn](https://linkedin.com/in/gragtajar)
+- [GitHub](https://github.com/gragtajar)
+- [Figma](https://www.figma.com/@gragtajar)
+
+## Optional
+
+- [Beer From Scratch](https://rajatg.in/beer.md): A beginner's reference on beer: 66 styles with BJCP specs, an eight-rung starter ladder, serving and pairing, Indian label law, excise tiers and brand ownership. Page: https://rajatg.in/beer
