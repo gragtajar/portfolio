@@ -431,115 +431,154 @@
     });
   }
 
-  // Turning the lights on, the new light spreads from the switch in a widening
-  // circle; turning them off, the old light drains back into the switch. With
-  // reduced motion it is a short crossfade instead, and a browser without view
-  // transitions switches at once, as it always did.
-  let shifts = 0;
-  let current = null;                    // the transition on screen, if any
-  const SHIFT_CLASSES = ['lights-shift', 'lights-up', 'lights-down', 'lights-fade'];
-
   function setTheme(theme) {
     root.dataset.theme = theme;
     try { localStorage.setItem('rg-theme', theme); } catch (_) {}
     renderLights();
   }
 
-  // The circle's size now, read from the picture it clips
-  function radiusNow(sweep) {
-    const clip = getComputedStyle(root, sweep.pseudo).clipPath;
-    const m = /circle\(\s*([\d.]+)px/.exec(clip || '');
-    return m ? parseFloat(m[1]) : null;
-  }
+  // The lights change as a mosaic. On the click the page is gone at once and
+  // only its ground is left, as squares; they fade away outward from the
+  // switch, a little unevenly, and the page shows through in its new light,
+  // out of focus at first and sharp by the time the last square goes. It goes
+  // the same way for on and off. The squares lie over the page, which stays
+  // where it was scrolled to and can be scrolled and clicked all the while.
+  const MOSAIC = {
+    lead: 56,                            // ms until the squares at the switch are half gone
+    spread: 611,                         // ms more until those at the furthest corner are
+    uneven: 90,                          // ms between the earliest and the latest of neighbours
+    fade: 100,                           // ms a square takes to go
+    focus: 620,                          // ms until the page is sharp
+    blur: 10,                            // px out of focus at the start
+  };
+  let mosaic = null;                     // the one on screen, if any
 
-  // Draw the circle from where it is to one end: the far one finishes the
-  // sweep, the near one brings the old light back as it was
-  function steer(sweep, home) {
-    const r = radiusNow(sweep);
-    const from = r === null ? (sweep.on ? 0 : sweep.reach) : Math.min(Math.max(r, 0), sweep.reach);
-    const to = sweep.on === home ? 0 : sweep.reach;
-    const circle = (size) => `circle(${size}px at ${sweep.x}px ${sweep.y}px)`;
-    if (sweep.circle) sweep.circle.cancel();
-    sweep.circle = root.animate({ clipPath: [circle(from), circle(to)] }, {
-      duration: 700 * Math.abs(to - from) / sweep.reach,
-      easing: getComputedStyle(root).getPropertyValue('--ease-out-soft').trim() || 'ease-out',
-      fill: 'both',
-      pseudoElement: sweep.pseudo,
-    });
-    // Heading home, the transition must outlast the circle (a still hold on
-    // its root), so the old light is put back under it before it lifts
-    if (home && !sweep.hold) {
-      sweep.hold = root.animate({ opacity: [1, 1] }, { duration: Infinity, pseudoElement: '::view-transition' });
-    }
-    if (!home && sweep.hold) {
-      sweep.hold.cancel();
-      sweep.hold = null;
-    }
-    const circleNow = sweep.circle;
-    circleNow.finished.then(() => {
-      if (!home || sweep.circle !== circleNow) return;
-      setTheme(sweep.from);
-      sweep.shift.skipTransition();
-    }).catch(() => {});
-  }
+  // A square's own number from 0 to 1, the same one every time
+  const chance = (column, row) => {
+    const n = Math.sin(column * 127.1 + row * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
 
-  function switchLights(next) {
-    if (!document.startViewTransition) {
-      setTheme(next);
-      return;
+  function layMosaic() {
+    if (mosaic) mosaic.lift();
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const size = Math.round(Math.min(40, Math.max(24, width / 44)));
+    const columns = Math.ceil(width / size);
+    const rows = Math.ceil((height + 160) / size); // further down than the screen: a phone's toolbar can fold away
+    // from the switch, or from the edge of the screen nearest it once it has been scrolled away
+    const box = lights.getBoundingClientRect();
+    const x = Math.min(width, Math.max(0, box.left + box.width / 2));
+    const y = Math.min(height, Math.max(0, box.top + box.height / 2));
+    const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+
+    // one pixel a square, drawn large: the browser has almost nothing to paint
+    const cover = document.createElement('div');
+    const canvas = document.createElement('canvas');
+    cover.className = 'mosaic';
+    cover.setAttribute('aria-hidden', 'true');
+    canvas.width = columns;
+    canvas.height = rows;
+    canvas.style.width = `${columns * size}px`;
+    canvas.style.height = `${rows * size}px`;
+    cover.append(canvas);
+    const pen = canvas.getContext('2d');
+    const squares = pen.createImageData(columns, rows);
+    const ground = (getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+    const starts = new Float32Array(columns * rows);
+    for (let i = 0; i < starts.length; i += 1) {
+      const column = i % columns;
+      const row = (i - column) / columns;
+      const away = Math.hypot((column + 0.5) * size - x, (row + 0.5) * size - y) / reach;
+      starts[i] = MOSAIC.lead + MOSAIC.spread * away + (chance(column, row) - 0.5) * MOSAIC.uneven - MOSAIC.fade / 2;
+      squares.data.set([ground[0], ground[1], ground[2], 255], i * 4);
     }
-    const calm = reducedMotion.matches;
-    // A click while the lights are still changing never starts a second
-    // change over the first (the browser would picture a blank page). A sweep
-    // turns round from where its circle has got to; the page under it is
-    // already in the new light and goes back only once the circle is home.
-    // A crossfade simply ends where the click wants it.
-    if (current) {
-      if (!calm && current.pseudo) {
-        // each click turns it round: home, then on again, and so on
-        const sweep = current;
-        const home = !sweep.home;
-        sweep.home = home;
-        sweep.shift.ready.then(() => steer(sweep, home)).catch(() => {});
+    pen.putImageData(squares, 0, 0);
+
+    let frame = 0;
+    let began = null;
+    const focus = (t) => {
+      const blur = MOSAIC.blur * Math.max(0, 1 - t / MOSAIC.focus) ** 1.6; // most of it goes early
+      const filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      cover.style.setProperty('-webkit-backdrop-filter', filter);
+      cover.style.setProperty('backdrop-filter', filter);
+    };
+    const draw = (now) => {
+      // The first frame is the bare ground, and takes however long the page
+      // needs to change its colours under it; the clock starts after that
+      if (began === null) {
+        began = -1;
+        frame = requestAnimationFrame(draw);
         return;
       }
-      current.shift.skipTransition();
+      if (began < 0) began = now;
+      const t = now - began;
+      let left = false;
+      for (let i = 0; i < starts.length; i += 1) {
+        const gone = Math.min(1, Math.max(0, (t - starts[i]) / MOSAIC.fade));
+        squares.data[i * 4 + 3] = 255 * (1 - gone * gone * (3 - 2 * gone));
+        if (gone < 1 && i < columns * Math.ceil(height / size)) left = true;
+      }
+      if (!left && t >= MOSAIC.focus) {
+        mosaic.lift();
+        return;
+      }
+      pen.putImageData(squares, 0, 0);
+      focus(t);
+      frame = requestAnimationFrame(draw);
+    };
+    focus(0);
+    document.body.append(cover);
+    frame = requestAnimationFrame(draw);
+    mosaic = {
+      lift() {
+        cancelAnimationFrame(frame);
+        cover.remove();
+        mosaic = null;
+      },
+    };
+  }
+
+  // With reduced motion the lights simply crossfade, quickly
+  let fading = null;
+
+  function fadeLights(next) {
+    // A click while they still are never starts a second fade over the first
+    // (the browser would picture a blank page): it ends where the click wants it
+    if (fading || !document.startViewTransition) {
+      if (fading) fading.skipTransition();
       setTheme(next);
       return;
     }
-    const mine = ++shifts;
-    const from = currentTheme();
-    const on = next === 'light';
-    const box = lights.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    // far enough to reach the corner of the screen furthest from the switch
-    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-
-    root.classList.remove(...SHIFT_CLASSES);
-    root.classList.add('lights-shift', calm ? 'lights-fade' : on ? 'lights-up' : 'lights-down');
-    const shift = document.startViewTransition(() => setTheme(next));
-    const sweep = { shift, from, on, x, y, reach, home: false, circle: null, hold: null, pseudo: calm ? null : on ? '::view-transition-new(root)' : '::view-transition-old(root)' };
-    current = sweep;
-    shift.ready.then(() => {
-      if (!calm && !sweep.circle) steer(sweep, false);
-    }).catch(() => {});
-    shift.finished.finally(() => {
-      if (current === sweep) current = null;
-      if (mine === shifts) root.classList.remove(...SHIFT_CLASSES);
+    root.classList.add('lights-fade');
+    const fade = document.startViewTransition(() => setTheme(next));
+    fading = fade;
+    fade.ready.catch(() => {});
+    fade.finished.finally(() => {
+      fading = null;
+      root.classList.remove('lights-fade');
     });
   }
 
   if (lights) {
     renderLights();
     systemDark.addEventListener('change', renderLights);
-    const flip = () => switchLights(currentTheme() === 'dark' ? 'light' : 'dark');
+    const flip = () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      if (reducedMotion.matches) {
+        fadeLights(next);
+        return;
+      }
+      layMosaic();                       // in the light the page is leaving
+      setTheme(next);
+    };
     lights.addEventListener('click', flip);
-    // While the lights change, the browser shows pictures of the page and
+    window.addEventListener('pagehide', () => { if (mosaic) mosaic.lift(); });
+    // While the lights fade, the browser shows pictures of the page and
     // hands every click to <html>. The page under them is the same page in
     // the same place, so a click where the switch is counts as the switch's.
     document.addEventListener('click', (e) => {
-      if (!current || e.target !== root) return;
+      if (!fading || e.target !== root) return;
       const box = lights.getBoundingClientRect();
       if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) flip();
     });
