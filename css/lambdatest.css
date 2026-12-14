@@ -23,6 +23,15 @@
    sits between equal spaces */
 .cs-body .fig + :is(ul, ol) { margin-top: 28px; }
 
+/* --- A picture with a phone version (.has-phone): below 48em its <picture>
+       swaps in a portrait drawing of the same thing, laid out for a narrow
+       screen. It fills the column, so even a board has nothing to slide. --- */
+.cs-body picture { display: block; }
+
+@media (max-width: 47.99em) {
+  .board.has-phone { --legible: 0rem; }
+}
+
 /* --- A picture still to come (owner's call, 2026-10-07): a placeholder of
        its own (.claude/revamp/case-study-b/placeholders.js) stands in its
        place and says which picture goes there and the file to save it as.
@@ -131,6 +140,14 @@
 .has-blur-up .board.blur-up::after {
   --column: calc(100% - var(--pad));
   width: max(var(--column), min(var(--legible), (var(--legible) * 0.85 - var(--column)) * 9999));
+}
+
+/* the phone version has its own shape and its own copy */
+@media (max-width: 47.99em) {
+  .has-blur-up .has-phone.blur-up::after {
+    aspect-ratio: var(--ratio-phone);
+    background-image: var(--blurred-phone);
+  }
 }
 
 .has-blur-up .blur-up.is-sharp::after {
