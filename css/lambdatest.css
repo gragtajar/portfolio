@@ -28,6 +28,11 @@
        screen. It fills the column, so even a board has nothing to slide. --- */
 .cs-body picture { display: block; }
 
+/* In a board the <img> itself has to be the flex item: its width is a share of
+   the board (css/case-study.css). A <picture> box around it would shrink to
+   fit, and hold no place until the file has loaded. */
+.cs-body .board picture { display: contents; }
+
 @media (max-width: 47.99em) {
   .board.has-phone { --legible: 0rem; }
 }
