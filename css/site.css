@@ -1032,19 +1032,25 @@ html:not(.js) .frame a:focus-visible .loop { stroke-dashoffset: 0; }
   letter-spacing: 0.3px;
 }
 
-/* --- The lights: a sweep from the switch (site.js) ---
-   The page is pictured before and after; with the lights coming on the new
-   picture is uncovered by a circle growing from the switch, with them going
-   off the old picture shrinks into it. site.js animates the circle. */
-.lights-up::view-transition-old(root),
-.lights-up::view-transition-new(root),
-.lights-down::view-transition-old(root),
-.lights-down::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* --- The lights: a mosaic over the page (site.js) ---
+   Squares of the page's old ground, one canvas pixel each, fade away outward
+   from the switch; the cover also holds the page under it out of focus until
+   the last of them goes. Over everything but the intro and the cursor. */
+.mosaic {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.lights-down::view-transition-old(root) { z-index: 1; }
+.mosaic canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  image-rendering: pixelated;
+}
 
 /* reduced motion: the two pictures simply crossfade, quickly */
 .lights-fade::view-transition-group(root) { animation-duration: 0.2s; }
