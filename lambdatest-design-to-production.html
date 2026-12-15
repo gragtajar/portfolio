@@ -209,6 +209,7 @@
               <li>added dark and light high-contrast themes</li>
               <li>drafted the Storybook docs the FE team shipped</li>
               <li>built a prototyping repo for PMs</li>
+              <li>documented the Figma library for people and AI</li>
               <li>started shipping my own PRs</li>
             </ul>
           </li>
@@ -302,19 +303,17 @@
               <li><strong>No dedicated time.</strong> I did all of this alongside my regular deliverables, mostly in my own time.</li>
             </ul>
           </li>
-          <li><strong>Order of work:</strong>
-            <div class="work-order">
-              <ol>
-                <li><span class="edge" aria-hidden="true">01</span> Tokens</li>
-                <li class="is-ongoing"><span class="edge" aria-hidden="true">02</span> Components <span class="edge">ongoing</span></li>
-                <li><span class="edge" aria-hidden="true">03</span> Themes</li>
-                <li><span class="edge" aria-hidden="true">04</span> Storybook docs</li>
-                <li><span class="edge" aria-hidden="true">05</span> Repo</li>
-                <li class="is-ongoing"><span class="edge" aria-hidden="true">06</span> PRs <span class="edge">ongoing</span></li>
-              </ol>
-            </div>
-          </li>
         </ul>
+
+        <figure class="fig has-phone blur-up" style="--blurred: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjgwIDcyMCcgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PGZpbHRlciBpZD0nYicgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSdzUkdCJz48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPScyNCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNBIHR5cGU9J2Rpc2NyZXRlJyB0YWJsZVZhbHVlcz0nMSAxJy8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPjxnIGZpbHRlcj0ndXJsKCNiKSc+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsbD0nIzQyYWI5YicvPjxpbWFnZSB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSdub25lJyBocmVmPSdkYXRhOmltYWdlL3dlYnA7YmFzZTY0LFVrbEdSbkFCQUFCWFJVSlFWbEE0SUdRQkFBQVFCd0NkQVNvZ0FCSUFQbEVlakVRam9hRVlCQUE0QlFTMkFFNlpRanAvN0J4R1pQczNwbTV0RlFBWktlSmRrTFM2bytxelpoY2I1Z0xLdHZ1bWJEcUdBQUQrMkRxOXVUbTB6QTYzWnZnUERyOEk1c1NSaEFmcmdsOStTcGlnV2h5aUorak5xc0gzL1ZKdlAyTzZtT25yWDFSYmd3Zm03RzZGK29yMllsbElSRkp5N29EekhqczZXVFZnZ3R2VEVNenduOWYwcGFJWi8zSGh3YVc2Zi8yZDlnanFQL3NaOGkxTE4rMDNNekNwcFZXRmVmNy85WlFJY1gyeU1kV1hEODBqUitXS1U4Y2Z0alUvOXc5NUYzdW1sMzNJVGdxNThmTU9JZC83ZGpIRXlvRWZRMjZON1psUG9xVWZuT3BXZmxSRkFzQWFmOTdRMTZrZWxyYzljVjRuRHJQWUYwR08vQ3JwbWJOVDAwbFgxUndqRUVXSmY0V0E2L01HbFpMeCtKUWxOV2N6UDNzbVRyUWJHcXdLbitzeUdySWUvTXlkV3FJcFF5bGxFVHMrenA1Zm4vL0p2N3FPOXJGK2YvOG0vdWtmOTZ1WkFQZExGV0hsaHZRZjNkQmZxZ0FBQUE9PScvPjwvZz48L3N2Zz4=); --ratio: 2000 / 1125; --blurred-phone: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjgwIDIyODAnIHByZXNlcnZlQXNwZWN0UmF0aW89J25vbmUnPjxmaWx0ZXIgaWQ9J2InIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0nc1JHQic+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0nMjQnLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSdkaXNjcmV0ZScgdGFibGVWYWx1ZXM9JzEgMScvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48ZyBmaWx0ZXI9J3VybCgjYiknPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbGw9JyM4OGM2YmInLz48aW1hZ2Ugd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZScgaHJlZj0nZGF0YTppbWFnZS93ZWJwO2Jhc2U2NCxVa2xHUm9RREFBQlhSVUpRVmxBNElIZ0RBQUJ3RWdDZEFTb2dBRGtBUGswYWkwUWlvYUVZRGY3OEtBVEV0UUJXSEtDbzN5QjdNL3hBNlZPYzd6K0NUMFY4MFgvUmZyZDdwZjJBNlpiVFJ1Zlc5bXIvVlVCM2x0OGsrMHZJaFp0ZmN2eVo5YjZXWC9qL3RQeXdPOVRqSDgvVC9VOHgvMHIvMnZjTy9Wbi9pOEJ5Szl5dDlRMlZ1RXZETzZZT1JVZzVBaEhUY1hMZ1NHTnRBMHJEUlo5Y1dLZnBCSjJwNlcyQkg5eWpjZ1hWRWFBQS91RlJXKzRONk9zUExkbFVxWUJVRzBTOFQ5MzcxeHpLZzVQWDV2c0ZjOGEvbCtpM1FYa0FVakFlNUYxSTlmY1NsZzN5UG5wR0dSOXorZzFsWXZ6QU1SV0JOYlB0NWNXOVhKQWRRMGYydURkaG1WSlhUUUpyTmRBZWRQb01OTXgrNm1rUTlEcTJXYUJOSGYwQnNXczhuUUJOU0hRUXQvWC9qYmNVVXREOGU4c1RsN0dwang0cUFIYVFGSjBjai8rSFZoOGoycTNjOVJCWCs5Z2gyeUFlRE9XemN4aE1IZktoeERQZjRMby9yLzErL1E1cGp2WDNjMjB4aE94dDZDbXlEcTdua05Fdi96TnNvQjFxeVpyMFJqWGpKWkRyOUVwLzdYWGZyczYrd3FxcEl2cG1rVjNQL0tLakd3cUxaNUhZNk00d1hPNDc5dHQwODBJcjdkYkhRTmJGUUxNUHhmQTBZYnpJMmx5OGppOVN4ZjFma052SitHRGtKcnJwbkNuWkxTUE9FSDdvdVM0a0xzOGZ2aWJZUDFDR1VLeVY5WXc3SVlyZDl6RTM4MlpNWDVHdHFUdUdUYjNFTkYxdFk1cE9Ta0t2TGx1OEVuMldlWmpybTRyQkQvNFduRVNrQUdUVDRPOFJELytHd1g3WldmZ1VmVkw2NjlDdU9PZ0FkQ1hhS0J0aHhZdWV6a1poaHp0bU1xejJPSFZtQkw5OE0zMmRzRFgzTmVPbHRjclgrWElEUmVSQTNpK0N5c2hwcUxIbGMrcnQyWHAxU3VsbGRPeWlFWCtGUmZTT0VEcFh6L3lnTXZ6MFRWU1B3djJtS0ord0orU0hDQkwwRy93NjhYLy9JWW5qQWlTbmlyYW1ZenV0RzM0eCtaOWF3cWQydytUU1pKRm95OElBM1VpdnZzTHQ2Y1V4NHN4OHh5L3lyTlkxUEthWmRzZHMyRFZlcVpMWG8rbmZRM3VlM0xFRlZuS3NTR1QvOThTK3R4TDZjSmlndVgvWWxWSHpSNEtGaVFFTkhGN1A5aXhjdUZSSXNKTzlCdlBBRFh1b01LSjdHN1V4cGI5L1EwVlBNelVhRkFUSFlSYWdmVTZoNmxubE0vWE43NG5NaWVNNjZXNmFQY3BJQ1JmSmtpMTRkcEdHNXFrWEpKSTRQS2U0cFYveVYvN1h4MEQrTVBjeWcvazNCdmpPV3AzMXYvOFJMK01MQ0EyMDhRVGtqRHlFUjZoV2xNSUhjZldDai92MXRvTGUzZEM1aWVXUWdwbkxyMmU3OEw1NTFzZjIvRDFiN05Vb0FBQT0nLz48L2c+PC9zdmc+); --ratio-phone: 1080 / 1939">
+          <picture>
+            <source media="(max-width: 47.99em)" type="image/avif" srcset="assets/lambdatest/design-system/order-of-work-phone-720.avif 720w, assets/lambdatest/design-system/order-of-work-phone-1080.avif 1080w" sizes="calc(100vw - 40px)" width="1080" height="1939">
+            <source media="(max-width: 47.99em)" type="image/webp" srcset="assets/lambdatest/design-system/order-of-work-phone-1080.webp" width="1080" height="1939">
+            <source type="image/avif" srcset="assets/lambdatest/design-system/order-of-work-960.avif 960w, assets/lambdatest/design-system/order-of-work-1440.avif 1440w, assets/lambdatest/design-system/order-of-work-2000.avif 2000w" sizes="(min-width: 64em) 62rem, 92vw">
+            <img src="assets/lambdatest/design-system/order-of-work-2000.webp" srcset="assets/lambdatest/design-system/order-of-work-1440.webp 1440w, assets/lambdatest/design-system/order-of-work-2000.webp 2000w" sizes="(min-width: 64em) 62rem, 92vw" alt="Order of work: seven cards climbing from left to right under one arrow. 01 Tokens; 02 Components, ongoing; 03 Themes; 04 Storybook docs; 05 Repo; 06 PRs, ongoing; 07 Figma docs. Above them: Each step unlocked the next." width="2000" height="1125" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Order of work: components and PRs are still ongoing</figcaption>
+        </figure>
       </section>
 
       <!-- ═══ HOW I CLOSED IT ═══ -->
@@ -329,7 +328,8 @@
             <li><a href="#cs-step-4">Two new themes</a></li>
             <li><a href="#cs-step-5">Storybook docs people and AI can follow</a></li>
             <li><a href="#cs-step-6">A prototyping repo for PMs</a></li>
-            <template><li><a href="#cs-step-7">Shipping my own code</a></li></template>
+            <li><a href="#cs-step-7">A Figma library people and AI can read</a></li>
+            <template><li><a href="#cs-step-8">Shipping my own code</a></li></template>
           </ol>
         </nav>
 
@@ -588,11 +588,38 @@
           <figcaption>A Test Manager prototype built from the repo with Claude Code</figcaption>
         </figure>
 
-        <!-- Hidden at Rajat's request (2026-10-14), not removed: step 7, "Shipping my own code".
+        <h3 id="cs-step-7">7. A Figma library people and AI can read</h3>
+
+        <h4>What I did</h4>
+        <ul>
+          <li><strong>Descriptions:</strong> 63 components say what they are, what to use them for and not for, and, where one exists, the matching code component. 52 of them link to their Storybook page.</li>
+          <li><strong>Code Connect:</strong> 48 components link to their source files in LTComponents.</li>
+          <li><strong>Specs:</strong> 31 component pages carry a spec with the component's usage rules, dos and don'ts.</li>
+          <li><strong>Library guidelines:</strong> five files for Figma's agent, on what the canvas can't show: an overview, foundations, how to choose between components, copy rules and the most common mistakes.</li>
+        </ul>
+
+        <figure class="fig has-phone blur-up" style="--blurred: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjgwIDcyMCcgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PGZpbHRlciBpZD0nYicgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSdzUkdCJz48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPScyNCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNBIHR5cGU9J2Rpc2NyZXRlJyB0YWJsZVZhbHVlcz0nMSAxJy8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPjxnIGZpbHRlcj0ndXJsKCNiKSc+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsbD0nIzllNjQ3ZicvPjxpbWFnZSB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSdub25lJyBocmVmPSdkYXRhOmltYWdlL3dlYnA7YmFzZTY0LFVrbEdSamdCQUFCWFJVSlFWbEE0SUN3QkFBQ3dCZ0NkQVNvZ0FCSUFQazBnakVRaW9pR1lEQVlBS0FURXRnQmFqYlE4eDR3dlZja0E2VnNpU2d3QmQwK2JuZndvc3dQUFpObjZOM2VhSUhQbW9BRCs3bTZBWWU5anNkejRvSFhvWDNmWDcrbExIekRObG80ZEVlOXF1U3hVNXI5b0xVcEZhWWs4bStHNEZlNmhOL2p6eHV0WlZyZUQvOWpJemYvdmQxZGZwL3ovMHZqcCswUitKMzhRRGlkd3JYYkdaTC9nMmtEbVYwYlZ0TGtRSU9nMzVROVJvVDFiblQ5cDUxNzU2ZHlvNk1waTkvNy8vakdSU2dxUEk4SkQ3NDF0dlZ1SmdVQ0NDMkpzeE5Od3lIbmVyNmx4UUVFRVBMN1BlVVIwU2tranhVYXhwdC8vTTYyUEw2RGxDanJ3aDREMVJubHphVnY4TmJIQ2lwYVFEdy8rb3pPdWo5WVZjZitEZi8xR1oxMGZyQ3JqL3daS3laUGxpRFZNalQyNXcwOWNscHJDMXFCVStqREFBQUE9Jy8+PC9nPjwvc3ZnPg==); --ratio: 2000 / 1125; --blurred-phone: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjgwIDQxMjAnIHByZXNlcnZlQXNwZWN0UmF0aW89J25vbmUnPjxmaWx0ZXIgaWQ9J2InIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0nc1JHQic+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0nMjQnLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSdkaXNjcmV0ZScgdGFibGVWYWx1ZXM9JzEgMScvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48ZyBmaWx0ZXI9J3VybCgjYiknPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbGw9JyM4ZTY0NzgnLz48aW1hZ2Ugd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZScgaHJlZj0nZGF0YTppbWFnZS93ZWJwO2Jhc2U2NCxVa2xHUnJvREFBQlhSVUpRVmxBNElLNERBQUR3RVFDZEFTb2dBR2NBUGxFZ2pVVWpvYUVUZXE3a09BVUV0UUJhNStpR0c5Ni9GM0JYdHVPTnY4ejZFdjZyaEZmNm0raUIxRUhBS2ZxcjFxdjdTZWt6V1FXdUZXSTlyNGg2bzZTbG9JT0NVYVdUUW01ODdVeU1oK2J4cnRxRGk1Y2MzYkFqN3dKclcxZE9KcXlNRWtqa0J3Z2JETnhWcWZ5dTFoamtHdDZLazhSSnhIVVNtbUZWbnZRcjF6R2h2eHkrZXczcGJlSVJnQUQrbTJaZ0ROUGc2YW80U1E5aUJpQ3ZnNytGYkwvclZpQTRjWFh3RnFIaFhhUGd5Yk5ZWkdVUDdSSm1XVTRoejJRV2JoOFNJNnpRdi81eCt1RCttQU15eDA0bG52OVRBbGo0Qi9aWW1rTWhkZG5NTVQvLzBMeDdMLytsV0MrSUo2bTdrZTZuTVdpVDFJc2RtLzViWHY1Qnk1Um5IVi9jeXl2eGV4b2pacHArUFcvaDlYUTBqaTFUOW1Udmt6ajRzdUQxWmY1aFNoUVF1ZUxRakdRVXdSTnB2TnZrMHQ0YTNVNmQwNk1TRlNhbk1HV1Y5NFZJdzRNZ0FHN20vNXRNajY0VDBENlc1K0JzTjRnbFgwcGRvSWJBbFZqYW03UDFRNHZwcHp5Y1hFMnAxUHRFOXpESUN1MW10MFUvN1laYWx0cC9LRUtPTC9nRlZrQlo2U3FMaE52N2NlNDIvZm45Yk5rMXF0Uko4UHNvRlFRZzVOcmU5cHQzd1FhbWNSNzlIT044cDNPSjJFZDZKcXUxRHpQVmxUSnY5cDVnZGFLUWlrL3VvMnZUVHUrVmlMQTg4NTdHQ05Xelh4VmVjTVFxejRmZG5tcU5pV25ELzFWR0owa3I2cnNGTWlxeDlWRUxkM05jb1pLNE1UUFp4TGxJWTQ4cUpzRzliVmFvOUI5WURQc0tXS2J4dWhIdzB3MDFheWN0TUUwK1RRa09sS21sRFlhVEdPQTNxeVZhYjdUekZmQ3Vxb3NzZGQ3UndjQmlwbGpZODNUTDhsYi9yVnNkVVplVFZsYzBsNlFhUHBDenBzcHdlNDgvNi9ZSlBVQzVkcUU0VXFBQldablMxQ2M1N09oTU5PYk9uM0pTY2swc2syb21EOTNaVDRxdHc5azdoMEdBUVhlMHlVZ29vV25IdGxrVFcya1Y4ak1OZjBBTmhmVXhjczNTRWtnc2U5amZYSklxa3JVSFJaQUhkV1J1endXbm9lNjF6NTUzbFlFZFpjZk1vN3drNk90K3dUbXcwTjM4dHZva1lMQUdCY1NPTUNiSkl4VFZQb2wrVnovSS8zQ3daZllUcWFsU2hFZnR2UktvV0JScFROTmcyQ2w3U0V5Ym9GMDNyeStqUU9kNzV3VjdvZ3BoN3pFeS85L2xSeUlablUrUXZZd1pEUVVESFJJdlRVdzNWTGU0N05CK0NRNEFIL0Y2QTlRYk90ZVV5Uk9qZkhzZUlKSDZPcFhLdjY4eXNGT1UwMVNrdXRCcGROWFkxYVIzbjlQc1hzSEJCV1J5MEJpci9zTmpOdlVzNVIzZ1ZmYjdMTTNOTGZsdVMxS01JSVpWQjZoeU5UTWVzZGNuWjdaQlA3NVRxaFFCTFNUcWZKWGRKQUNWNVJ5MWNGa3dCU2JSUmVpd0FBQT0nLz48L2c+PC9zdmc+); --ratio-phone: 1080 / 3464">
+          <picture>
+            <source media="(max-width: 47.99em)" type="image/avif" srcset="assets/lambdatest/design-system/step-7-figma-phone-720.avif 720w, assets/lambdatest/design-system/step-7-figma-phone-1080.avif 1080w" sizes="calc(100vw - 40px)" width="1080" height="3464">
+            <source media="(max-width: 47.99em)" type="image/webp" srcset="assets/lambdatest/design-system/step-7-figma-phone-1080.webp" width="1080" height="3464">
+            <source type="image/avif" srcset="assets/lambdatest/design-system/step-7-figma-960.avif 960w, assets/lambdatest/design-system/step-7-figma-1440.avif 1440w, assets/lambdatest/design-system/step-7-figma-2000.avif 2000w" sizes="(min-width: 64em) 62rem, 92vw">
+            <img src="assets/lambdatest/design-system/step-7-figma-2000.webp" srcset="assets/lambdatest/design-system/step-7-figma-1440.webp 1440w, assets/lambdatest/design-system/step-7-figma-2000.webp 2000w" sizes="(min-width: 64em) 62rem, 92vw" alt="Three panels. The page: the Button component set in Figma and, below it, its spec, LTButton, with the sections Variant choice, Size choice, Do and Don't. The component: Button's description, in full: Triggers an action in place: submit, open a dialog, expand. Use for: actions. One primary per page. The LT (orange) variant is only for upgrade, trial and sales actions. Use inactive, not disabled. Not for: going to another page (use Link) or icon-only actions (use IconButton). Code: LTButton. Below it, its Storybook link and its Code Connect file, src/components/LTButton/index.tsx. The library: five guideline files, anti-patterns.md, components.md, content.md, foundations.md and overview.md, 28 KB in all." width="2000" height="1125" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Button's spec, description and links in Figma, and the library's guideline files</figcaption>
+        </figure>
+
+        <aside class="aside">
+          <h4 class="aside-label">Principle at work</h4>
+          <ul>
+            <li><strong>Guidance at the point of use:</strong> the rules and the code links sit on the component, where designers and AI agents work.</li>
+          </ul>
+        </aside>
+
+        <!-- Hidden at Rajat's request (2026-10-14), not removed: step 8 (step 7 until 2026-12-16), "Shipping my own code".
              The template keeps it out of the page. To show it again, take away the template tags
              here and around its entry in the step list above. -->
         <template>
-        <h3 id="cs-step-7">7. Shipping my own code</h3>
+        <h3 id="cs-step-8">8. Shipping my own code</h3>
 
         <h4>Getting set up</h4>
         <ul>
