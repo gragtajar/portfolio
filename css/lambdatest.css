@@ -45,25 +45,52 @@
        transition carries it from the homepage tile. --- */
 .cs-body .fig.placeholder { max-width: 28rem; }
 
-/* A slip can hold a short list instead of a sentence (the gaps in four
-   components). Its items are the slip's own sentences: Detail size in the
-   second ink, 6px under the slip's title like a slip's sentence, and none of
-   the hairline and padding that make a slip a slip. */
-.cs-body .slips li > ul {
-  max-width: 28rem;
-  margin-top: 6px;
-  list-style-type: disc;
-}
-
-.cs-body .slips li li {
+/* --- The gaps (page B, owner's call, 2026-12-16): findings read one after the
+       other, so they stand one under the other, not two abreast. Each is a
+       ruled row: its name on the left, set to be scanned down the page, and
+       what it means on the right at the reading size. A finding with several
+       parts lists them in its row with no bullets, each led by the component
+       it is about. In a narrow column the name stands over its text. --- */
+.cs-body .gaps {
+  max-width: none;
+  margin-top: 24px;
   padding: 0;
-  border-top: 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-2);
+  list-style: none;
 }
 
-.cs-body .slips li li + li { margin-top: 4px; }
+.cs-body .gaps > li {
+  display: grid;
+  gap: 10px 40px;
+  margin: 0;
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-body .gaps > li:last-child { border-bottom: 1px solid var(--line); }
+
+.cs-body .gaps h4 {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cs-body .gaps :is(p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-body .gaps li li + li { margin-top: 12px; }
+
+@media (min-width: 48em) {
+  .cs-body .gaps > li {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 37rem);
+    align-items: baseline;
+  }
+}
 
 /* A slip whose bold lead is only the start of its sentence ("Missing
    components: with no...", "No owner on the design side and no process.")
@@ -175,14 +202,6 @@
   .cs-body :is(h3, li)[id] { scroll-margin-top: 32px; }
 }
 
-/* From 40em the slips stand in two columns. The slip that holds a list is
-   as tall as two others, so it takes two rows and the two slips after it in
-   the reading order stack beside it, instead of leaving a hole under its
-   neighbour. */
-@media (min-width: 40em) {
-  .cs-body .slips li:has(> ul) { grid-row: span 2; }
-}
-
 /* Below 64em, where the index is a row across the top, a page whose first
    picture is still to come starts its first section close under the index
    row, not 64px below it between two hairlines. Once the cover picture is
@@ -212,131 +231,3 @@
 
   .cs-meta > div { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
 }
-
-/* --- The order of the work, drawn so it reads without reading (owner's
-       call, 2026-10-14): frames in a row, each ruled off like a slip, its
-       number in edge print, an arrow at the end of its rule pointing on to
-       the next. Work still going on has a dashed rule and says so. In a
-       column too narrow for frames side by side, they stack, the rule
-       running down their left and the arrows pointing down. --- */
-.cs-body .work-order {
-  container-type: inline-size;
-  margin-top: 12px;
-}
-
-.cs-body .work-order ol {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cs-body .work-order li {
-  position: relative;
-  margin: 0;
-  padding: 2px 0 14px 16px;
-  border-left: 1px solid var(--ink-2);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.cs-body .work-order li:last-child { padding-bottom: 2px; }
-
-.cs-body .work-order .is-ongoing { border-left-style: dashed; }
-
-.cs-body .work-order .edge { color: var(--ink-2); }
-
-/* the frame's number, then its name; "ongoing" after the name */
-.cs-body .work-order .edge:first-child {
-  display: inline-block;
-  min-width: 2.25em;
-}
-
-.cs-body .work-order .edge:last-child:not(:first-child) { margin-left: 8px; }
-
-/* the arrow at the end of a frame's rule, pointing on to the next */
-.cs-body .work-order li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -4px;
-  width: 7px;
-  height: 7px;
-  border: solid var(--ink-2);
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-}
-
-/* three frames a row once each can hold its longest name ("Components", 89px) */
-@container (min-width: 19rem) {
-  .cs-body .work-order ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 12px;
-  }
-
-  .cs-body .work-order li {
-    padding: 8px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--ink-2);
-  }
-
-  .cs-body .work-order .is-ongoing { border-top-style: dashed; }
-
-  .cs-body .work-order .edge:first-child {
-    display: block;
-    margin-bottom: 2px;
-  }
-
-  .cs-body .work-order .edge:last-child:not(:first-child) {
-    display: block;
-    margin: 2px 0 0;
-  }
-
-  .cs-body .work-order li:not(:last-child)::after {
-    top: -4px;
-    right: -1px;
-    bottom: auto;
-    left: auto;
-    border-width: 1px 1px 0 0;
-  }
-
-  /* a row's last frame: the next one starts the row below */
-  .cs-body .work-order li:nth-child(3n)::after { content: none; }
-}
-
-/* --- The tokens' count, old file against new (owner's call, 2026-10-14):
-       two quiet bars under the sentence that gives the count, each as long
-       as its count, the old one in the hairline's grey. For the eye only:
-       the sentences around it say the same in words. --- */
-.cs-body .token-tally {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 6px 12px;
-  align-items: center;
-  max-width: 24rem;
-  margin-top: 10px;
-}
-
-.cs-body .token-tally .edge { color: var(--ink-2); }
-
-.cs-body .tally-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8125rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
-}
-
-.cs-body .tally-bar::before {
-  content: '';
-  flex: none;
-  width: calc((100% - 3.5em) * var(--share));
-  height: 6px;
-  border-radius: 1px;
-  background: var(--ink-2);
-}
-
-.cs-body .tally-bar.is-old::before { background: var(--line); }
