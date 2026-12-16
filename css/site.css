@@ -58,6 +58,13 @@
   --pencil: #e5402a;
   /* the dotted underline: the second ink of the ground it sits on */
   --dots: var(--ink-2);
+  /* Selected text: a soft wash of the ink behind it; the words keep their own
+     colour. See-through on purpose: it suits every ground, a selected picture
+     still shows, and Safari, which remixes an opaque selection colour its own
+     way, paints this one as it is. */
+  --select: rgb(20 20 20 / 0.16);
+  /* the one tinted ground on paper: a line set apart in a case study */
+  --tint: #e9ebec;
 
   --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad: clamp(20px, 4vw, 64px);
@@ -93,6 +100,8 @@
     --base-line: #2a2c2d;
     --base-hair: rgb(255 255 255 / 0.1);
     --pencil: #f0503a;
+    --select: rgb(237 237 236 / 0.16);
+    --tint: #232526;
     color-scheme: dark;
   }
 }
@@ -108,6 +117,8 @@
   --base-line: #2a2c2d;
   --base-hair: rgb(255 255 255 / 0.1);
   --pencil: #f0503a;
+  --select: rgb(237 237 236 / 0.16);
+  --tint: #232526;
   color-scheme: dark;
 }
 
@@ -133,7 +144,7 @@ img, video, svg { display: block; max-width: 100%; }
 
 button, input { font: inherit; color: inherit; }
 
-::selection { background: var(--ink); color: var(--paper); }
+::selection { background: var(--select); }
 
 /* Everything that can be clicked wears one underline: a row of dots in the
    second ink of its ground, a little clear of the words. On hover or keyboard
@@ -215,9 +226,6 @@ a:focus-visible, a:active,
 
 /* its ring takes the ink of the ground it lands on, not its own reversed text */
 .skip-link:focus-visible { outline-color: var(--ink); }
-
-/* On the dark band, selection flips to the band's own ink */
-:is(.band, .site-footer) ::selection { background: var(--base-ink); color: var(--base); }
 
 /* Edge print: the small condensed capitals along a strip of film */
 .edge {
