@@ -92,6 +92,19 @@
   }
 }
 
+/* --- A callout (page B, owner's call, 2026-12-16): one line set apart on a
+       soft tint of the page's own ground. No edge, no icon: the tint alone
+       says "note this". It stands under a step's heading, or closes a list
+       of findings. --- */
+.cs-body .callout {
+  max-width: 37rem;
+  padding: 14px 18px 15px;
+  border-radius: 2px;
+  background: var(--tint);
+}
+
+.cs-body .gaps li li + .callout { margin-top: 20px; }
+
 /* A slip whose bold lead is only the start of its sentence ("Missing
    components: with no...", "No owner on the design side and no process.")
    runs its lead in, so the sentence reads whole: the lead in first ink at
@@ -136,6 +149,13 @@
 }
 
 .ledger dd { color: var(--ink); }
+
+/* Rows with room (page B, owner's call, 2026-12-16): where details run to two
+   and three lines, the space between rows has to be clearly more than the
+   space between a detail's own lines, or the rows run together. */
+.cs-body .rows.roomy { margin-top: 24px; }
+
+.rows.roomy > div { padding: 16px 0 18px; }
 
 /* A row's detail can carry a short list (the tokens' "down from 622..."): it
    continues the detail at the detail's own size, 4px under it */
