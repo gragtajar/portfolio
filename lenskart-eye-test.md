@@ -389,4 +389,4 @@ Rajat Garg, Human designer powered with AI
 - [LinkedIn](https://linkedin.com/in/gragtajar)
 - [GitHub](https://github.com/gragtajar)
 - [Figma](https://www.figma.com/@gragtajar)
-- [Download Resume](https://rajatg.in/resume.pdf?v=2026-10-08)
+- [Download Resume](https://rajatg.in/resume.pdf?v=2026-12-18)
