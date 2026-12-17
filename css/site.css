@@ -880,6 +880,9 @@ html:not(.js) .frame a:focus-visible .loop { stroke-dashoffset: 0; }
     width: 72px;
     border-left: 1px solid var(--base-hair);
     background: linear-gradient(90deg, var(--base), color-mix(in srgb, var(--base) 72%, transparent) 28%, transparent);
+    /* The shade starts under the hairline, not after it: the hairline is see-through,
+       and a frame sliding under it must not show through that one pixel */
+    background-origin: border-box;
     opacity: 0;
     pointer-events: none;
   }
