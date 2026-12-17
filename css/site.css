@@ -657,6 +657,33 @@ main:not(:has(.band:last-child)) + .site-footer { border-top: 1px solid var(--ba
 /* The work's name joins the edge print only when the caption below is hidden */
 .no .name { display: none; }
 
+/* How many people use the work (the owner's figures), at the edge print's far
+   right, over the picture's right edge. Out of the line's flow, so the print's
+   own spacing is as before. */
+.no { position: relative; }
+
+.no .users {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-left: 0;
+}
+
+.no .users .visually-hidden { margin-left: 0; }
+
+.no .users svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .frame a:hover .edge, .frame a:focus-visible .edge { color: var(--base-ink); }
 
 .still { position: relative; display: block; }
