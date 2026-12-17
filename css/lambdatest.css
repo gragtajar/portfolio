@@ -251,3 +251,62 @@
 
   .cs-meta > div { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
 }
+
+/* --- A picture that moves once (page B, step 7, owner's call, 2026-12-17):
+       a <video class="once"> that js/site.js plays through one time when it
+       is reached, and again only after the reader has gone back up past it.
+       Its box keeps the video's shape before anything has loaded: 16:9, and
+       on a phone the portrait version, 4:5. Without the script it shows its
+       last frame, as a picture, with the browser's own controls. --- */
+.cs-body .once-frame { position: relative; }
+
+.cs-body video.once {
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+html:not(.js) .cs-body video.once { background: var(--poster) 0 0 / cover no-repeat; }
+
+@media (max-width: 47.99em) {
+  .cs-body video.once { aspect-ratio: 4 / 5; }
+  html:not(.js) .cs-body video.once { background-image: var(--poster-phone); }
+}
+
+/* Pause, play on, or play again: the one control, in the corner */
+.cs-body .once-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: #fff;
+  background: rgb(22 24 22 / 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out-soft);
+}
+
+.cs-body .once-button:not([hidden]) { display: grid; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-body .once-button:hover { background: rgb(22 24 22 / 0.72); }
+}
+
+.cs-body .once-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.cs-body .once-button svg {
+  display: none;
+  width: 20px;
+  height: 20px;
+}
+
+.cs-body .once-button[data-state="pause"] .i-pause,
+.cs-body .once-button[data-state="play"] .i-play,
+.cs-body .once-button[data-state="replay"] .i-replay { display: block; }

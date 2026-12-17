@@ -409,6 +409,87 @@
     clips.forEach((clip) => { if (clip.dataset.poster) clip.poster = clip.dataset.poster; });
   }
 
+  // ─── Once: a <video class="once"> plays through one time when it is reached ──
+  // It starts from its first frame as it comes into view and rests on its last.
+  // It plays again only once it has been left below the screen, that is, when
+  // the visitor went back up past it and now comes down to it again. Coming
+  // back up to it shows the last frame. Without the script the HTML gives the
+  // browser's own controls over the last frame (the stylesheet draws it);
+  // so do less motion and a browser that refuses to play on its own.
+  document.querySelectorAll('video.once').forEach((video) => {
+    const phone = window.matchMedia('(max-width: 47.99em)');
+    const still = (name) => video.dataset[phone.matches ? `${name}Phone` : name];
+    const button = video.parentElement.querySelector('.once-button');
+    if (!('IntersectionObserver' in window)) {
+      video.poster = still('end');
+      return;
+    }
+    // Fetched only when it is within a screen of view: with less motion, just
+    // its last frame, under the browser's own controls
+    const calm = reducedMotion.matches;
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      video.poster = still(calm ? 'end' : 'start');
+      if (calm) return;
+      video.preload = 'auto';            // the browser takes it from here: no load(), which would start over
+    }, { rootMargin: '100% 0px' }).observe(video);
+    if (calm) return;
+    video.muted = true;
+    video.playsInline = true;
+    video.controls = false;
+
+    let armed = true;                    // plays when it is next reached
+    const showEnd = () => {
+      video.pause();
+      if (video.duration) video.currentTime = video.duration;
+    };
+    const refused = () => {              // e.g. iOS in Low Power Mode
+      video.poster = still('end');
+      video.controls = true;
+      if (button) button.hidden = true;
+      if (video.readyState >= 1) showEnd();
+      else video.addEventListener('loadedmetadata', showEnd, { once: true });
+    };
+    const play = () => {
+      video.currentTime = 0;
+      video.play().catch(refused);
+    };
+    const atEnd = () => video.ended || (video.duration > 0 && video.currentTime >= video.duration - 0.05);
+    const label = () => {
+      if (!button) return;
+      const state = !video.paused && !video.ended ? 'pause' : atEnd() ? 'replay' : 'play';
+      button.dataset.state = state;
+      button.setAttribute('aria-label', { pause: 'Pause the animation', play: 'Play the animation', replay: 'Play the animation again' }[state]);
+    };
+    ['play', 'pause', 'ended', 'seeked'].forEach((type) => video.addEventListener(type, label));
+    if (button) {
+      button.hidden = false;
+      label();
+      button.addEventListener('click', () => {
+        armed = false;
+        if (!video.paused && !video.ended) video.pause();
+        else if (atEnd()) play();
+        else video.play().catch(refused);
+      });
+    }
+
+    new IntersectionObserver(([entry]) => {
+      const below = entry.boundingClientRect.top >= window.innerHeight;
+      // mostly in view: 60% of it, or for one taller than the screen, 60% of the screen
+      const seen = entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= 0.6 * window.innerHeight;
+      if (entry.isIntersecting && seen) {
+        if (armed) { armed = false; play(); }
+      } else if (!entry.isIntersecting) {
+        if (below) {                     // left below: back to its start, ready to play
+          armed = true;
+          video.pause();
+          video.currentTime = 0;
+        } else if (!video.ended) showEnd();
+      }
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(video);
+  });
+
   // ─── Analytics: any element with data-track reports its event name ──
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-track]');
