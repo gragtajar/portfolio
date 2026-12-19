@@ -11,7 +11,7 @@ This is a Markdown copy of <https://rajatg.in/lenskart-eye-test.html>, made from
 
 12 min read
 
-![Lenskart eye test case study hero](https://rajatg.in/assets/lenskart/eye-test/eye-test-hero.png)
+![Lenskart eye test case study hero](https://rajatg.in/assets/lenskart/eye-test/eye-test-hero-bento-2000.webp)
 
 ## About the Project
 

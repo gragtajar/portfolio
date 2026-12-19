@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rajatg.in/</loc>
-    <image:image><image:loc>https://rajatg.in/assets/home/eye-test-hero.png</image:loc></image:image>
+    <image:image><image:loc>https://rajatg.in/assets/home/eye-test-hero-bento-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/library-pulse/cover-2026-12-09.jpg</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/home/screening-room.jpg</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/home/learncivicsense-desktop-2026-12-12.jpg</image:loc></image:image>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://rajatg.in/lenskart-eye-test.html</loc>
-    <image:image><image:loc>https://rajatg.in/assets/lenskart/eye-test/eye-test-hero.png</image:loc></image:image>
+    <image:image><image:loc>https://rajatg.in/assets/lenskart/eye-test/eye-test-hero-bento-2000.webp</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/lenskart/eye-test/optom.png</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/lenskart/eye-test/user-flow.png</image:loc></image:image>
     <image:image><image:loc>https://rajatg.in/assets/lenskart/eye-test/graph.png</image:loc></image:image>
