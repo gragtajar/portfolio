@@ -599,6 +599,35 @@ main:not(:has(.band:last-child)) + .site-footer { border-top: 1px solid var(--ba
 
 .frame { flex: none; }
 
+/* The case studies come first, then the side projects. Where one ends and the
+   other begins, a hairline stands in the middle of a wider gap: on a wide
+   screen the strip's own gap on either side of it, so the pencil's mark on
+   either neighbour clears it; on a phone a little less, so the next frame
+   still peeks in, and at rest on this frame the line is just off the screen.
+   It is no part of the frame's box, so the strip still measures, marks and
+   snaps to the frame itself. */
+.frame-side-first {
+  --apart: 28px;
+  position: relative;
+  /* the strip's gap is already there: this adds the line and the rest */
+  margin-left: calc(var(--apart) * 2 + 1px - 28px);
+}
+
+.frame-side-first::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1px - var(--apart));
+  width: 1px;
+  background: var(--base-line);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .frame-side-first { --apart: 22px; }
+}
+
 /* On touch the strip moves one frame per swipe, however hard the flick, and
    each frame comes to rest at the left with the next one peeking in. A mouse
    wheel or a drag writes the scroll position directly, and snapping would

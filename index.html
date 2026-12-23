@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="css/intro.css?v=2026-10-07">
-  <link rel="stylesheet" href="css/site.css?v=2026-12-18">
+  <link rel="stylesheet" href="css/site.css?v=2026-12-24">
 
   <!-- The site's own scripts run before the page is first drawn
        (blocking="render"; a browser without it runs them as plain deferred
@@ -188,6 +188,8 @@
     </section>
 
     <!-- The contact strip: one frame per work. Adding a work = one more <li class="frame">.
+         The case studies come first; frame-side-first, on the first side project,
+         draws the hairline between the two groups.
          Each frame's link carries its number key (aria-keyshortcuts, the same as
          its edge print) and a keycap after its action.
          Media can be an <img>, or a <video class="clip"> that behaves like a GIF.
@@ -258,7 +260,7 @@
             </a>
           </li>
 
-          <li class="frame">
+          <li class="frame frame-side-first">
             <a href="https://www.figma.com/community/plugin/1653647181051443124/library-pulse" target="_blank" rel="noopener" data-track="lp-install" aria-keyshortcuts="4">
               <span class="edge no">04 <span>Figma plugin</span> <span class="name">Library Pulse</span> <span class="users"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>30<span class="visually-hidden"> users</span></span></span>
               <span class="still">
