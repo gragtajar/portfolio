@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="css/intro.css?v=2026-10-07">
-  <link rel="stylesheet" href="css/site.css?v=2026-12-24">
+  <link rel="stylesheet" href="css/site.css?v=2026-12-24b">
 
   <!-- The site's own scripts run before the page is first drawn
        (blocking="render"; a browser without it runs them as plain deferred
@@ -52,7 +52,7 @@
        scripts below, which deferred scripts would otherwise wait for. -->
   <script src="js/intro.js?v=2026-10-07" defer blocking="render"></script>
   <script src="js/cursor.js?v=2026-10-07" defer blocking="render"></script>
-  <script src="js/site.js?v=2026-12-17" defer blocking="render"></script>
+  <script src="js/site.js?v=2026-12-24" defer blocking="render"></script>
 
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="manifest" href="site.webmanifest">
@@ -190,6 +190,8 @@
     <!-- The contact strip: one frame per work. Adding a work = one more <li class="frame">.
          The case studies come first; frame-side-first, on the first side project,
          draws the hairline between the two groups.
+         A case study says why it is worth opening on a strip of tape (.tape) over
+         its picture.
          Each frame's link carries its number key (aria-keyshortcuts, the same as
          its edge print) and a keycap after its action.
          Media can be an <img>, or a <video class="clip"> that behaves like a GIF.
@@ -215,6 +217,7 @@
                   <source type="image/avif" srcset="assets/home/eye-test-hero-bento-480.avif 480w, assets/home/eye-test-hero-bento-960.avif 960w, assets/home/eye-test-hero-bento-1440.avif 1440w" sizes="(min-width: 64em) and (min-height: 44em) 604px, 75vw">
                   <img src="assets/home/eye-test-hero-bento-1440.webp" alt="Lenskart eye test case study: redesigning the in-store experience across 1600+ stores" width="1440" height="810" fetchpriority="high" decoding="async">
                 </picture>
+                <span class="tape">Impact in numbers: 38% shorter wait</span>
                 <svg class="loop" aria-hidden="true" focusable="false"><use href="#pencil-wide"/></svg>
               </span>
               <div class="cap">
@@ -230,6 +233,7 @@
               <span class="edge no">02 <span>Case study</span> <span class="name">LambdaTest</span></span>
               <span class="still">
                 <img src="assets/home/lambdatest-ai-test-cases.png" alt="LambdaTest test case generator case study: AI-generated scenarios and test cases, reviewed before they're saved" width="3024" height="1701" decoding="async">
+                <span class="tape">Faster with AI, users in control</span>
                 <svg class="loop" aria-hidden="true" focusable="false"><use href="#pencil-wide"/></svg>
               </span>
               <div class="cap">
@@ -250,6 +254,7 @@
                   <source type="image/avif" srcset="assets/home/lambdatest-design-to-production-iso-480.avif 480w, assets/home/lambdatest-design-to-production-iso-960.avif 960w, assets/home/lambdatest-design-to-production-iso-1440.avif 1440w" sizes="28rem">
                   <img src="assets/home/lambdatest-design-to-production-iso-1440.webp" alt="LambdaTest design system case study: Figma components, tokens, a dark theme, Code Connect, Storybook, GitHub, Claude Code and AI agents as pieces of one platform" width="1440" height="810" decoding="async">
                 </picture>
+                <span class="tape">An agentic design system</span>
                 <svg class="loop" aria-hidden="true" focusable="false"><use href="#pencil-wide"/></svg>
               </span>
               <div class="cap">

@@ -731,6 +731,44 @@ main:not(:has(.band:last-child)) + .site-footer { border-top: 1px solid var(--ba
   -webkit-user-drag: none;
 }
 
+/* Why this case study is worth opening, in a few words, on a strip of camera
+   tape stuck over the picture's lower left corner. It hangs a little past the
+   picture's edges but is no part of its box, so the picture, the pencil's mark
+   and the strip measure as if it were not there. Tape is tape: it keeps its
+   colours with the lights off. */
+.tape {
+  position: absolute;
+  left: -8px;
+  bottom: -5px;
+  isolation: isolate;
+  padding: 4px 17px 4px 15px;
+  rotate: -1.6deg;
+  /* here and not on the paper, whose torn edge would cut the shadow off */
+  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 0.35)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.22));
+  color: #141414;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+/* the paper, torn at both ends */
+.tape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 18% 84%, rgb(0 0 0 / 0.06)) #f1f1ee;
+  clip-path: polygon(
+    0 0, 100% 0, calc(100% - 2px) 14%, 100% 28%, calc(100% - 3px) 42%, calc(100% - 1px) 56%, calc(100% - 3px) 70%, 100% 84%, calc(100% - 2px) 100%,
+    1px 100%, 3px 84%, 0 70%, 2px 56%, 0 42%, 3px 28%, 1px 14%);
+}
+
+@media (max-width: 767px) {
+  .tape { font-size: 0.875rem; line-height: 1.125rem; }
+}
+
 .cap {
   display: grid;
   gap: 4px;
@@ -1125,7 +1163,8 @@ html:not(.js) .frame a:focus-visible .loop { stroke-dashoffset: 0; }
 /* --- Page transitions (site.js) ---
    Between the homepage and a work's page, the rest of the page crossfades
    while the work's picture and title (named work-shot and work-title by
-   site.js, only for those pairs) travel between their two places. */
+   site.js, only for those pairs) travel between their two places. The tape
+   on the card's picture is work-tape. */
 @view-transition { navigation: auto; }
 
 ::view-transition-group(root) { animation-duration: 0.35s; }
@@ -1138,7 +1177,8 @@ html:not(.js) .frame a:focus-visible .loop { stroke-dashoffset: 0; }
 
 /* The title flies above the picture (the game's stage is an opaque band that
    would pass over it), and the cursor above both */
-::view-transition-group(work-title) { z-index: 1; }
+::view-transition-group(work-title),
+::view-transition-group(work-tape) { z-index: 1; }
 ::view-transition-group(figma-cursor) { z-index: 2; }
 
 /* The two pictures of the shot keep their proportions and fill the moving
@@ -1160,6 +1200,12 @@ html:not(.js) .frame a:focus-visible .loop { stroke-dashoffset: 0; }
 .vt-to-home::view-transition-old(work-shot) { animation: work-shot-out-late 0.5s linear both; }
 .vt-to-home::view-transition-new(work-shot) { animation: work-shot-in-late 0.5s linear both; }
 
+/* The tape stays with the card, which the moving picture would cover: it lets
+   go as the picture leaves, and is back on it as the picture lands */
+::view-transition-old(work-tape) { animation: work-tape-out 0.12s linear both; }
+::view-transition-new(work-tape) { animation: work-shot-in-late 0.5s linear both; }
+
+@keyframes work-tape-out { to { opacity: 0; } }
 @keyframes work-shot-out-early { 0% { opacity: 1; } 30%, 100% { opacity: 0; } }
 @keyframes work-shot-in-early { 0% { opacity: 0; } 30%, 100% { opacity: 1; } }
 @keyframes work-shot-out-late { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
