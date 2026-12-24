@@ -1228,6 +1228,7 @@
       return {
         frame,
         shot: frame.querySelector('.still img, .still video'),
+        tape: frame.querySelector('.tape'),
         title: slateShown ? strip.slate.querySelector('.slate-title') : frame.querySelector('.title'),
       };
     }
@@ -1327,6 +1328,7 @@
       else strip.activateQuietly(t.frame);
     }
     dress(t.shot, 'work-shot');
+    dress(t.tape, 'work-tape');
     dress(t.title, 'work-title');
     if (!arriving) leaveNote(work, t.title);
     // what is carried in has arrived: it takes no part in the entrance
