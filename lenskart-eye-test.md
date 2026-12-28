@@ -74,7 +74,7 @@ Data measured in 3 weeks of Q2 2023
 
 *Eye test wait time reducing from 34 mins to 21 mins*
 
-- Time taken in an eye test on average came down from **34 mins (Apr 2023)** to **21 mins (Nov 2023)**. Currently it's **8.16 mins.**
+- Time taken in an eye test on average came down from **34 mins (Apr 2023)** to **21 mins (Nov 2023)**. In Sept 2025, it came down to **8.16 mins.**
 - **72.34%** of eye tests happen in under 10 mins across all Lenskart stores.
 - Sales conversion at stores went from **31.2% to 33.9%** in 3 weeks of Q2 2023.
 
@@ -98,7 +98,7 @@ Quick and accurate prescriptions let customers prioritise selecting eyeframes th
 - Customers checking their eye power results in new or repeat purchases, boosting business growth
 - Store ATV: **₹2,040**
 
-### What Customers Posted
+### What Customers Posted on LinkedIn
 
 On their own LinkedIn accounts, two years after v1.0
 
