@@ -98,6 +98,32 @@ Quick and accurate prescriptions let customers prioritise selecting eyeframes th
 - Customers checking their eye power results in new or repeat purchases, boosting business growth
 - Store ATV: **₹2,040**
 
+### What Customers Posted
+
+On their own LinkedIn accounts, two years after v1.0
+
+> **Customer Quote**
+>
+> > "A digital queue kept me updated."
+>
+> Govind Nair, after an eye test at Lenskart's Kammanahalli store. [Read Govind's post](https://www.linkedin.com/posts/govind-nair-615894165_lenskart-retail-omnichannel-ugcPost-7374028627434381312-5s4K), 17 September 2025
+
+![Lenskart store TV showing the eye test queue, with token E41 for Govind](https://rajatg.in/assets/lenskart/eye-test/queue-tv-store.jpeg)
+
+*Eye test queue on the store TV, showing token E41. Photo by Govind Nair*
+
+#### The same visit, step by step
+
+- **Check-in**: A registered phone number was enough for staff to see the customer's full Lenskart history on a tablet
+- **Queue**: Token E41 showed on the store TV while an optometrist was being found
+- **Prescription**: The report reached the customer's phone within seconds
+
+#### Help over the phone
+
+Gurudev Prasad called a nearby store when their son's spectacles broke two days before exams. Staff confirmed the last order on the call, and the new pair arrived the day after it was ordered online. [Read Gurudev's post](https://www.linkedin.com/posts/gurudevprasad_omnichannel-lenskart-brands-activity-7359500796410937344-uuJP), 8 August 2025
+
+Peyush Bansal, Lenskart's CEO, replied to both posts.
+
 ## Research
 
 ### Why Redesign?
